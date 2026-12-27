@@ -1,0 +1,27 @@
+
+ all 128
+  own    tree  judge changes best set 36, seeds 22; self-grade orders pairs right 234/262=0.89; median inflation 12.8
+  own    lgbm  judge changes best set 34, seeds 24; self-grade orders pairs right 233/260=0.90; median inflation 1.1
+  step   tree  judge changes best set 71, seeds 34; self-grade orders pairs right 124/166=0.75; median inflation 12.8
+  step   lgbm  judge changes best set 71, seeds 39; self-grade orders pairs right 156/195=0.80; median inflation 1.1
+  target tree  judge changes best set 56, seeds 45; self-grade orders pairs right 168/198=0.85; median inflation 14.7
+  target lgbm  judge changes best set 58, seeds 50; self-grade orders pairs right 183/215=0.85; median inflation 0.1
+  across datasets, self vs true gain rho: median 0.90 range 0.81..0.94
+
+ trusted 79
+  own    tree  judge changes best set 23, seeds 11; self-grade orders pairs right 142/161=0.88; median inflation 12.8
+  own    lgbm  judge changes best set 18, seeds 15; self-grade orders pairs right 152/167=0.91; median inflation -0.0
+  step   tree  judge changes best set 34, seeds 23; self-grade orders pairs right 87/114=0.76; median inflation 13.3
+  step   lgbm  judge changes best set 33, seeds 19; self-grade orders pairs right 109/129=0.84; median inflation -0.0
+  target tree  judge changes best set 30, seeds 23; self-grade orders pairs right 108/127=0.85; median inflation 14.4
+  target lgbm  judge changes best set 24, seeds 24; self-grade orders pairs right 120/134=0.90; median inflation -0.7
+  across datasets, self vs true gain rho: median 0.88 range 0.77..0.95
+
+ lookup80 13
+  own    tree  judge changes best set 7, seeds 4; self-grade orders pairs right 18/21=0.86; median inflation 12.8
+  own    lgbm  judge changes best set 5, seeds 4; self-grade orders pairs right 23/25=0.92; median inflation -2.0
+  step   tree  judge changes best set 7, seeds 4; self-grade orders pairs right 18/21=0.86; median inflation 12.8
+  step   lgbm  judge changes best set 5, seeds 4; self-grade orders pairs right 23/26=0.88; median inflation -2.0
+  target tree  judge changes best set 7, seeds 7; self-grade orders pairs right 16/19=0.84; median inflation 12.8
+  target lgbm  judge changes best set 6, seeds 4; self-grade orders pairs right 22/26=0.85; median inflation -1.9
+  across datasets, self vs true gain rho: median 0.91 range 0.69..0.98
