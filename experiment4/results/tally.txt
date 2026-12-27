@@ -1,0 +1,116 @@
+128 datasets; 0 fail to reproduce experiment2: []
+
+ALL: 128 datasets, judge=truth, rule=step, models=tree/lgbm
+  model swap      median   1.01   mean   2.04
+  explainer swap  median   1.85   mean   3.28
+  noise           median   1.93   mean   2.82
+  model swap above noise p=1.3e-04, model vs explainer swap p=1.3e-05, model swap larger on 39
+  best set changes: with model 44 (disjoint 1), with fresh seeds 36
+  VERDICT: separation does not matter
+
+TRUSTED SCORER: 79 datasets, judge=truth, rule=step, models=tree/lgbm
+  model swap      median   1.47   mean   2.58
+  explainer swap  median   2.39   mean   4.32
+  noise           median   2.19   mean   3.54
+  model swap above noise p=1.0e-02, model vs explainer swap p=7.2e-05, model swap larger on 20
+  best set changes: with model 28 (disjoint 1), with fresh seeds 21
+  VERDICT: separation does not matter
+
+LOOKED UP POINTS ONLY: 32 datasets, judge=look, rule=step, models=tree/lgbm
+  model swap      median   1.06   mean   1.37
+  explainer swap  median   2.04   mean   5.03
+  noise           median   2.81   mean   8.29
+  model swap above noise p=1.3e-05, model vs explainer swap p=2.9e-03, model swap larger on 8
+  best set changes: with model 10 (disjoint 0), with fresh seeds 9
+  VERDICT: separation does not matter
+  exploratory, rule=step: model swap      rms with noise removed  3.46, agreement between seed sets r=0.69
+  exploratory, rule=step: explainer swap  rms with noise removed  5.64, agreement between seed sets r=0.83
+
+ALL: 128 datasets, judge=truth, rule=target, models=tree/lgbm
+  model swap      median   1.30   mean   2.33
+  explainer swap  median   2.28   mean   4.04
+  noise           median   2.49   mean   4.06
+  model swap above noise p=3.0e-09, model vs explainer swap p=2.1e-09, model swap larger on 35
+  best set changes: with model 43 (disjoint 0), with fresh seeds 48
+  VERDICT: separation does not matter
+
+TRUSTED SCORER: 79 datasets, judge=truth, rule=target, models=tree/lgbm
+  model swap      median   1.52   mean   2.94
+  explainer swap  median   2.94   mean   5.17
+  noise           median   2.97   mean   5.09
+  model swap above noise p=2.3e-05, model vs explainer swap p=2.2e-06, model swap larger on 15
+  best set changes: with model 27 (disjoint 0), with fresh seeds 24
+  VERDICT: separation does not matter
+
+LOOKED UP POINTS ONLY: 30 datasets, judge=look, rule=target, models=tree/lgbm
+  model swap      median   0.95   mean   1.27
+  explainer swap  median   1.64   mean   1.56
+  noise           median   2.06   mean   3.59
+  model swap above noise p=2.0e-03, model vs explainer swap p=9.4e-02, model swap larger on 9
+  best set changes: with model 11 (disjoint 0), with fresh seeds 10
+  VERDICT: separation does not matter
+  exploratory, rule=target: model swap      rms with noise removed  2.24, agreement between seed sets r=0.25
+  exploratory, rule=target: explainer swap  rms with noise removed  6.38, agreement between seed sets r=0.76
+
+REPAIRING THE TREE: 85 datasets, judge=truth, rule=step, models=tree0/tree
+  model swap      median   3.14   mean  10.62
+  explainer swap  median   1.52   mean   2.28
+  noise           median   1.63   mean   2.43
+  model swap above noise p=5.2e-06, model vs explainer swap p=1.0e-06, model swap larger on 58
+  best set changes: with model 37 (disjoint 0), with fresh seeds 24
+  VERDICT: separation matters
+
+ALL, 128 datasets: how far one choice moves the gain (exploratory)
+  model                         median |change|  1.20  mean  2.18  rms, chance removed  2.91
+  explainer                     median |change|  2.16  mean  3.66  rms, chance removed  6.02
+  action rule                   median |change|  4.38  mean 14.81  rms, chance removed 27.36
+  path's own value, not a step  median |change|  6.26  mean 16.30  rms, chance removed 28.53
+  fresh seeds                   median |change|  2.23  mean  3.44
+  best explainers change with: fresh seeds 42, model 44, step to target 58, step to own 78
+
+TRUSTED SCORER, 79 datasets: how far one choice moves the gain (exploratory)
+  model                         median |change|  1.56  mean  2.76  rms, chance removed  3.64
+  explainer                     median |change|  2.93  mean  4.74  rms, chance removed  7.47
+  action rule                   median |change|  7.66  mean 18.81  rms, chance removed 32.38
+  path's own value, not a step  median |change|  8.63  mean 20.23  rms, chance removed 33.63
+  fresh seeds                   median |change|  2.97  mean  4.32
+  best explainers change with: fresh seeds 22, model 28, step to target 31, step to own 43
+
+ALL: judge=truth, rule=own   (among best / sole best / median gain)
+  tree0  path 105/ 73/ 11.9  lime  47/  1/  7.2  shap  48/  1/ 10.7  rand   6/  2/ -0.3
+  tree   path 122/ 81/ 33.0  lime  38/  0/ 14.9  shap  44/  1/ 15.1  rand   2/  0/ -0.3
+  lgbm   path 111/ 75/ 31.3  lime  39/  2/ 16.0  shap  49/  5/ 17.2  rand   4/  0/ -0.3
+
+ALL: judge=truth, rule=step   (among best / sole best / median gain)
+  tree0  path  86/  6/  8.1  lime  97/ 10/  7.2  shap 103/  7/ 10.7  rand   8/  2/ -0.3
+  tree   path 106/  9/ 15.5  lime  99/  8/ 14.9  shap 103/  6/ 15.1  rand   6/  0/ -0.3
+  lgbm   path  85/  5/ 15.5  lime  95/ 10/ 16.0  shap 104/ 13/ 17.2  rand   5/  0/ -0.3
+
+ALL: judge=truth, rule=target   (among best / sole best / median gain)
+  tree0  path  82/  7/ 12.0  lime  69/  2/ 14.4  shap 102/  4/ 18.0  rand  30/ 12/  6.6
+  tree   path 112/  7/ 27.8  lime  88/  3/ 27.4  shap 113/  3/ 29.2  rand   6/  0/  6.6
+  lgbm   path 100/  6/ 28.0  lime  84/  2/ 27.6  shap 117/ 13/ 30.8  rand   5/  0/  6.6
+
+MOSTLY LOOKED UP, 13 datasets: judge=truth, rule=own   (among best / sole best / median gain)
+  tree0  path   3/  1/ 15.0  lime  11/  0/ 23.2  shap  12/  0/ 22.4  rand   0/  0/ -0.1
+  tree   path  10/  1/ 39.3  lime  10/  0/ 31.6  shap  12/  0/ 40.2  rand   0/  0/ -0.1
+  lgbm   path   7/  1/ 39.3  lime   8/  0/ 33.8  shap  12/  2/ 40.9  rand   0/  0/ -0.1
+
+MOSTLY LOOKED UP, 13 datasets: judge=truth, rule=target   (among best / sole best / median gain)
+  tree0  path   3/  0/ 12.9  lime  11/  0/ 21.2  shap  11/  0/ 23.4  rand   1/  1/ 13.9
+  tree   path   9/  0/ 39.4  lime  12/  1/ 32.4  shap  11/  0/ 40.9  rand   0/  0/ 13.9
+  lgbm   path   7/  0/ 39.4  lime  11/  0/ 32.9  shap  12/  1/ 40.9  rand   0/  0/ 13.9
+
+ALL, self-graded: judge=model, rule=own   (among best / sole best / median gain)
+  tree0  path 102/ 85/ 46.0  lime  13/  0/ 19.9  shap  43/ 22/ 28.4  rand   0/  0/  0.0
+  tree   path 114/ 87/ 53.2  lime  18/  0/ 27.5  shap  41/ 13/ 33.7  rand   0/  0/ -0.3
+  lgbm   path 104/ 70/ 31.9  lime  26/  0/ 18.8  shap  57/ 20/ 22.3  rand   0/  0/ -0.2
+
+TREE CHANGED BY THE REPAIR: judge=truth, rule=own   (among best / sole best / median gain)
+  tree0  path  62/ 37/  8.4  lime  44/  1/  4.0  shap  41/  1/  5.2  rand   6/  2/ -0.5
+  tree   path  79/ 45/ 27.8  lime  35/  0/ 14.9  shap  37/  1/ 14.0  rand   2/  0/ -0.5
+  lgbm   path  68/ 43/ 31.0  lime  32/  2/ 15.6  shap  39/  5/ 14.8  rand   3/  0/ -0.5
+
+experiment2's comparison with ezr0: best {'ezr0': 90, 'lime': 48, 'shap': 55}  sole {'ezr0': 65, 'shap': 9, 'lime': 4}
+
+experiment2's comparison with ezr: best {'ezr': 109, 'shap': 42, 'lime': 35}  sole {'ezr': 80, 'lime': 3, 'shap': 6}
