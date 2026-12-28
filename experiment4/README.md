@@ -62,3 +62,30 @@ The test is repeated without `path` on `lgbm`, on datasets with a trusted scorer
 (`orc_r` >= 0.9), and at budgets 25 and 100. Those are reported, not used to rescue a
 failed main test. New seeds only rule out luck in the splits. The 128 datasets are
 the same, so this says nothing about new datasets.
+
+## Reproduce
+
+From the repo root, on python 3.12.6 with the versions below. Times are for 10 jobs
+on a laptop.
+
+```sh
+sh experiment4/sweep.sh 10 data/optimize 50             # seeds 0-39, about 13 minutes
+for b in 50 25 100; do sh experiment4/sweep.sh 10 data/optimize $b 40 60; done
+python3 experiment4/experiment4_tally.py > experiment4/results/tally.txt
+for b in 50 25 100; do python3 experiment4/confirm.py $b 40 60; echo; done > experiment4/results/confirm.txt
+python3 experiment4/self_grading.py > experiment4/results/self_grading.txt
+python3 experiment4/validity.py > experiment4/results/validity.txt
+export PYTHONHASHSEED=0 OMP_NUM_THREADS=1
+find data/optimize -name '*.csv' | xargs -P 10 -n 1 python3 experiment4/lookup.py | sort > experiment4/results/lookup.csv
+python3 experiment4/lookup.py experiment4/results/lookup.csv > experiment4/results/lookup.txt
+```
+
+`confirm.py`, `validity.py` and the tally also read the results of Experiments 1 to 3.
+
+* numpy 2.3.5
+* scipy 1.16.2
+* scikit-learn 1.7.2
+* lightgbm 4.6.0
+* shap 0.50.0
+* lime 0.2.0.1
+* sympy 1.14.0
