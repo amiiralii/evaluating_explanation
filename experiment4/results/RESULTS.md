@@ -80,7 +80,10 @@ in the table. Its test was committed before the run (`lookup.csv`, `lookup.txt`)
   on 27 datasets and lower on 19.
 * **The effect sits in numeric settings** (split made afterwards). On the 18 all-numeric
   datasets the measured gain goes from 28.4 to 60.9, higher on 16. On the 13
-  all-symbolic ones it goes from 1.5 to 0.0, higher on 4.
+  all-symbolic ones it goes from 1.5 to 0.0, higher on 4. On the 15 mixed ones it goes
+  from 9.0 to 0.0, higher on 7; 7 of those 15 are feature models with at least 256
+  columns, almost all on/off, and `target` gains 0 on all 7. It is higher on 7 of the
+  other 8.
 * **Why**: a symbolic setting offers few other values, often one. On all-symbolic
   datasets both rules propose the same value in a median 95% of cases. On the 13 mostly
   looked-up datasets it is 96%.
@@ -88,7 +91,9 @@ in the table. Its test was committed before the run (`lookup.csv`, `lookup.txt`)
   current value counts as no change and gains 0. That works against `target`.
 
 The same split appears in `confirm.txt`: at 50 labels `target` gains 32.6 against 18.0 on
-numeric datasets, 28.8 against 8.9 on mixed ones, and 42.4 against 42.7 on symbolic ones.
+numeric datasets, 29.7 against 9.0 on mixed ones, and 42.2 against 42.5 on symbolic ones.
+Most of the mixed datasets have too few measured cases, so there the effect is mainly the
+forest's estimate.
 
 ## Which cheap measures predict the real gain (exploratory)
 
