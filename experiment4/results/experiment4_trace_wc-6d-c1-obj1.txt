@@ -1,0 +1,23 @@
+wc-6d-c1-obj1, seed 0: 20 of 20 points have a change from every pair
+point: Spouts=3, Max_spout=2, Spout_wait=3, Spliters=3, Counters=12, Netty_min_wait=10, Throughput-=8880.7
+its score is 12.9 (0 average row, 100 best row)
+
+model explainer rule    change                               gain  scored by   seed average
+tree  path      step    Spout_wait: 3 -> 42                  40.7  forest          37.1
+tree  path      target  Spout_wait: 3 -> 100                 82.5  lookup          64.4
+tree  path      own     Spout_wait: 3 -> 100                 82.5  lookup          64.4
+tree  lime      step    Max_spout: 2 -> 1                    34.3  lookup          40.4
+tree  lime      target  Max_spout: 2 -> 1                    34.3  lookup          45.9
+tree  lime      own     Max_spout: 2 -> 1                    34.3  lookup          40.4
+tree  shap      step    Spout_wait: 3 -> 42                  40.7  forest          37.1
+tree  shap      target  Spout_wait: 3 -> 100                 82.5  lookup          64.3
+tree  shap      own     Spout_wait: 3 -> 42                  40.7  forest          37.1
+lgbm  path      step    Spout_wait: 3 -> 42                  40.7  forest          37.1
+lgbm  path      target  Spout_wait: 3 -> 100                 82.5  lookup          64.4
+lgbm  path      own     Spout_wait: 3 -> 100                 82.5  lookup          64.4
+lgbm  lime      step    Max_spout: 2 -> 1                    34.3  lookup          40.4
+lgbm  lime      target  Max_spout: 2 -> 1                    34.3  lookup          45.9
+lgbm  lime      own     Max_spout: 2 -> 1                    34.3  lookup          40.4
+lgbm  shap      step    Spout_wait: 3 -> 42                  40.7  forest          37.1
+lgbm  shap      target  Spout_wait: 3 -> 100                 82.5  lookup          64.3
+lgbm  shap      own     Spout_wait: 3 -> 42                  40.7  forest          37.1

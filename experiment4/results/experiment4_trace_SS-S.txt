@@ -1,0 +1,23 @@
+SS-S, seed 0: 17 of 20 points have a change from every pair
+point: Spouts=1, Max_spout=10000, Sorters=2, Emit_freq=120, Chunk_size=2000000.0, Message_size=1000, Throughput-=5713.5, Latency-=12665
+its score is -8.4 (0 average row, 100 best row)
+
+model explainer rule    change                               gain  scored by   seed average
+tree  path      step    Max_spout: 10000 -> 5811             -1.1  forest           7.0
+tree  path      target  Max_spout: 10000 -> 10               74.2  lookup          96.0
+tree  path      own     Max_spout: 10000 -> 10               74.2  lookup          96.0
+tree  lime      step    Max_spout: 10000 -> 5811             -1.1  forest           8.6
+tree  lime      target  Max_spout: 10000 -> 10               74.2  lookup          98.2
+tree  lime      own     Max_spout: 10000 -> 5811             -1.1  forest           8.6
+tree  shap      step    Max_spout: 10000 -> 5811             -1.1  forest           1.4
+tree  shap      target  Max_spout: 10000 -> 10               74.2  lookup          88.5
+tree  shap      own     Max_spout: 10000 -> 5811             -1.1  forest           1.4
+lgbm  path      step    Max_spout: 10000 -> 5811             -1.1  forest           7.2
+lgbm  path      target  Max_spout: 10000 -> 10               74.2  lookup          96.0
+lgbm  path      own     Max_spout: 10000 -> 10               74.2  lookup          96.2
+lgbm  lime      step    Max_spout: 10000 -> 5811             -1.1  forest          11.8
+lgbm  lime      target  Max_spout: 10000 -> 10               74.2  lookup          99.9
+lgbm  lime      own     Max_spout: 10000 -> 5811             -1.1  forest          11.8
+lgbm  shap      step    Max_spout: 10000 -> 5811             -1.1  forest           6.0
+lgbm  shap      target  Max_spout: 10000 -> 10               74.2  lookup          90.6
+lgbm  shap      own     Max_spout: 10000 -> 5811             -1.1  forest           6.0
