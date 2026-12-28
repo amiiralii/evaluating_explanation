@@ -84,7 +84,8 @@ real gains on seeds 40-79 do, over pairs that differ by more than 1. Half is cha
   models poorly, because the EZR tree overstates its gains far more than LightGBM does.
 * Stability looks useful under Experiment 2's own rules only because EZR is both the
   most stable and the best there. With one step for all it is no better than chance.
-* Retraining ties on two thirds of the pairs, so it seldom says anything.
+* Retraining ties on two thirds of the pairs, so it seldom says anything It beats the
+  fixed order only under the step rule (57% against 46%).
 
 ## The symbolic split problem
 
