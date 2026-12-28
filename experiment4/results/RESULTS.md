@@ -19,6 +19,20 @@ Going from the tree to LightGBM moves the gain less than changing the seeds does
 The same verdict holds on the 79 datasets with a trusted scorer, and on looked-up
 points only.
 
+## Where LightGBM's path comes from
+
+LightGBM has no single path. We grow an EZR tree on LightGBM's own predictions for
+the same 50 labelled rows and read the path from that. The tree never sees the true
+labels, so it approximates LightGBM rather than being a third model of the task. On
+up to 500 unseen rows (`fidelity.py`, `fidelity.csv`) its median correlation with
+LightGBM is 0.85, against 0.83 for the ordinary EZR tree; it is below 0.7 on 18 of
+128 datasets. It is therefore a weak stand-in for LightGBM.
+
+So we also dropped `path` and kept LIME and SHAP (added after the rule was written).
+Step rule: model swap 1.17, explainer swap 1.69, fresh seeds 1.92; the best set
+changes on 34 datasets with the model, 25 with seeds. Target rule: 1.52, 1.93, 2.53;
+23 against 24. The verdict is the same: separation does not matter.
+
 ## What does matter (exploratory: these comparisons were not in the rule)
 
 | change one choice | median change | rms, chance removed |
@@ -53,8 +67,8 @@ median gain goes from 15.0 to 39.3, against 40.9 for SHAP. So Experiment 2's
   same splits, so noise is a strict yardstick. With chance removed the model still
   has a small, repeatable effect (rms 2.9).
 * Two models only, both tree based. A linear or neural model could differ.
-* `path` on LightGBM is a surrogate tree fit to 50 predictions, not LightGBM's own
-  logic. Its fidelity was not measured.
+* `path` on LightGBM is a surrogate, not LightGBM's own logic (see above), and it
+  follows LightGBM only moderately.
 * The mean effects of the action rule are far larger than its medians: a few
   datasets move a great deal.
 * Experiments 1 and 3 still use the original symbolic cuts.

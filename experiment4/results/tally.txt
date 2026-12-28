@@ -52,6 +52,29 @@ LOOKED UP POINTS ONLY: 30 datasets, judge=look, rule=target, models=tree/lgbm
   exploratory, rule=target: model swap      rms with noise removed  2.24, agreement between seed sets r=0.25
   exploratory, rule=target: explainer swap  rms with noise removed  6.38, agreement between seed sets r=0.76
 
+WITHOUT PATH (not in the rule): 128 datasets, judge=truth, rule=step, models=tree/lgbm
+  model swap      median   1.17   mean   2.40
+  explainer swap  median   1.69   mean   3.74
+  noise           median   1.92   mean   2.83
+  model swap above noise p=8.0e-02, model vs explainer swap p=3.0e-02, model swap larger on 42
+  best set changes: with model 34 (disjoint 2), with fresh seeds 25
+  VERDICT: separation does not matter
+
+WITHOUT PATH (not in the rule): 128 datasets, judge=truth, rule=target, models=tree/lgbm
+  model swap      median   1.52   mean   2.96
+  explainer swap  median   1.93   mean   4.40
+  noise           median   2.53   mean   4.02
+  model swap above noise p=4.4e-05, model vs explainer swap p=1.1e-03, model swap larger on 41
+  best set changes: with model 23 (disjoint 1), with fresh seeds 24
+  VERDICT: separation does not matter
+
+WITHOUT PATH, 128 datasets: how far one choice moves the gain (exploratory)
+  model                         median |change|  1.47  mean  2.68  rms, chance removed  3.47
+  explainer                     median |change|  2.03  mean  4.07  rms, chance removed  7.03
+  action rule                   median |change|  3.92  mean 14.37  rms, chance removed 27.00
+  fresh seeds                   median |change|  2.28  mean  3.43
+  best explainers change with: fresh seeds 24, model 28, step to target 39, step to own 0
+
 REPAIRING THE TREE: 85 datasets, judge=truth, rule=step, models=tree0/tree
   model swap      median   3.14   mean  10.62
   explainer swap  median   1.52   mean   2.28
@@ -111,6 +134,6 @@ TREE CHANGED BY THE REPAIR: judge=truth, rule=own   (among best / sole best / me
   tree   path  79/ 45/ 27.8  lime  35/  0/ 14.9  shap  37/  1/ 14.0  rand   2/  0/ -0.5
   lgbm   path  68/ 43/ 31.0  lime  32/  2/ 15.6  shap  39/  5/ 14.8  rand   3/  0/ -0.5
 
-experiment2's comparison with ezr0: best {'ezr0': 90, 'lime': 48, 'shap': 55}  sole {'ezr0': 65, 'shap': 9, 'lime': 4}
+experiment2's comparison with ezr0: best {'lime': 48, 'ezr0': 90, 'shap': 55}  sole {'ezr0': 65, 'shap': 9, 'lime': 4}
 
 experiment2's comparison with ezr: best {'ezr': 109, 'shap': 42, 'lime': 35}  sole {'ezr': 80, 'lime': 3, 'shap': 6}

@@ -73,6 +73,7 @@ def factors(title, ds, a, b, j="truth") -> None:
        "explainer":   [((u,m,x),(u,m,y)) for u in US for m in MS for x,y in combinations(XAI,2)],
        "action rule": [(("step",m,x),("target",m,x)) for m in MS for x in XAI],
        "path's own value, not a step": [(("step",m,"path"),("own",m,"path")) for m in MS]}
+  if "path" not in XAI: P.popitem()
   M = lambda r,d,k: median(r[d][(j,)+k])
   print(f"\n{title}, {len(ds)} datasets: how far one choice moves the gain (exploratory)")
   for n,pairs in P.items():
@@ -116,6 +117,10 @@ if __name__ == "__main__":
     judge("TRUSTED SCORER", good, a, b, "truth", u, ["tree","lgbm"])
     judge("LOOKED UP POINTS ONLY", look(u), a, b, "look", u, ["tree","lgbm"])
     repeats(al, a, b, u)
+  XAI[:] = ["lime","shap"]                     # lgbm's path is a surrogate: drop it and see
+  for u in ("step","target"): judge("WITHOUT PATH (not in the rule)", al, a, b, "truth", u, ["tree","lgbm"])
+  factors("WITHOUT PATH", al, a, b)
+  XAI[:] = ["path","lime","shap"]
   judge("REPAIRING THE TREE", sy, a, b, "truth", "step", ["tree0","tree"])
   factors("ALL", al, a, b)
   factors("TRUSTED SCORER", good, a, b)

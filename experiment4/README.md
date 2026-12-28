@@ -21,6 +21,13 @@ on more datasets than it does with fresh seeds. If either fails, it does **not
 matter** and the paper should say so. If it matters, the larger of the two swaps
 (paired Wilcoxon, p < 0.01, else a tie) says what a comparison really measures.
 
+## LightGBM's path is a surrogate
+
+LightGBM has no single path, so its `path` is read from an EZR tree grown on
+LightGBM's predictions for the 50 labelled rows. `fidelity.py` measures how well that
+tree follows LightGBM, and the tally repeats the verdict without `path`. Both were
+added after the sweep.
+
 ## Two trees
 
 `tools/ezr.py` scores a symbolic cut by counting y values as symbols. Continuous y
