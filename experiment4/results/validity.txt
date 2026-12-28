@@ -1,0 +1,63 @@
+
+action rule own, ALL, 128 datasets
+  self     pairs  83% of 300 (ties   0)  datasets  99 up  17 down p=3e-15   lime vs shap only  80% of 76   rho  0.92
+  retrain  pairs  55% of 300 (ties 205)  datasets  25 up  13 down p=7e-02   lime vs shap only  53% of 76   rho -0.02
+  stable   pairs  74% of 300 (ties   5)  datasets  95 up  19 down p=2e-13   lime vs shap only  50% of 76   rho  0.27
+  fixed    pairs  76% of 300 (ties   0)  datasets  98 up  18 down p=2e-14   lime vs shap only  54% of 76   rho  0.00
+  truth    pairs  94% of 300 (ties   0)  datasets 113 up   2 down p=3e-31   lime vs shap only  88% of 76   rho  0.98
+
+action rule own, TRUSTED SCORER, 79 datasets
+  self     pairs  79% of 191 (ties   0)  datasets  57 up  15 down p=7e-07   lime vs shap only  84% of 51   rho  0.94
+  retrain  pairs  57% of 191 (ties 119)  datasets  20 up   9 down p=6e-02   lime vs shap only  53% of 51   rho  0.09
+  stable   pairs  66% of 191 (ties   5)  datasets  52 up  18 down p=6e-05   lime vs shap only  45% of 51   rho -0.02
+  fixed    pairs  69% of 191 (ties   0)  datasets  55 up  17 down p=8e-06   lime vs shap only  51% of 51   rho  0.00
+  truth    pairs  95% of 191 (ties   0)  datasets  71 up   1 down p=3e-20   lime vs shap only  90% of 51   rho  0.98
+
+action rule own, MOSTLY LOOKED UP, 13 datasets
+  self     pairs  44% of  27 (ties   0)  datasets   5 up   6 down p=1e+00   lime vs shap only 100% of  7   rho  0.98
+  retrain  pairs  61% of  27 (ties  13)  datasets   4 up   2 down p=7e-01   lime vs shap only  57% of  7   rho  0.76
+  stable   pairs  33% of  27 (ties   0)  datasets   4 up   7 down p=5e-01   lime vs shap only  43% of  7   rho -0.10
+  fixed    pairs  41% of  27 (ties   0)  datasets   5 up   6 down p=1e+00   lime vs shap only  71% of  7   rho  0.00
+  truth    pairs  93% of  27 (ties   0)  datasets  11 up   0 down p=1e-03   lime vs shap only  71% of  7   rho  0.98
+
+action rule step, ALL, 128 datasets
+  self     pairs  59% of 228 (ties   0)  datasets  52 up  29 down p=1e-02   lime vs shap only  80% of 76   rho  0.92
+  retrain  pairs  57% of 228 (ties 142)  datasets  24 up  12 down p=7e-02   lime vs shap only  53% of 76   rho -0.02
+  stable   pairs  44% of 228 (ties   1)  datasets  35 up  45 down p=3e-01   lime vs shap only  50% of 76   rho  0.32
+  fixed    pairs  46% of 228 (ties   0)  datasets  37 up  44 down p=5e-01   lime vs shap only  54% of 76   rho  0.00
+  truth    pairs  86% of 228 (ties   0)  datasets  80 up   5 down p=2e-18   lime vs shap only  88% of 76   rho  0.98
+
+action rule step, TRUSTED SCORER, 79 datasets
+  self     pairs  58% of 158 (ties   0)  datasets  35 up  21 down p=8e-02   lime vs shap only  84% of 51   rho  0.94
+  retrain  pairs  59% of 158 (ties  88)  datasets  20 up   7 down p=2e-02   lime vs shap only  53% of 51   rho  0.09
+  stable   pairs  40% of 158 (ties   1)  datasets  21 up  34 down p=1e-01   lime vs shap only  45% of 51   rho  0.18
+  fixed    pairs  42% of 158 (ties   0)  datasets  23 up  33 down p=2e-01   lime vs shap only  51% of 51   rho  0.00
+  truth    pairs  90% of 158 (ties   0)  datasets  58 up   2 down p=3e-15   lime vs shap only  90% of 51   rho  0.98
+
+action rule step, MOSTLY LOOKED UP, 13 datasets
+  self     pairs  41% of  27 (ties   0)  datasets   5 up   6 down p=1e+00   lime vs shap only 100% of  7   rho  0.98
+  retrain  pairs  61% of  27 (ties  13)  datasets   4 up   2 down p=7e-01   lime vs shap only  57% of  7   rho  0.76
+  stable   pairs  30% of  27 (ties   0)  datasets   3 up   8 down p=2e-01   lime vs shap only  43% of  7   rho -0.10
+  fixed    pairs  37% of  27 (ties   0)  datasets   4 up   7 down p=5e-01   lime vs shap only  71% of  7   rho  0.00
+  truth    pairs  89% of  27 (ties   0)  datasets  11 up   0 down p=1e-03   lime vs shap only  71% of  7   rho  0.98
+
+action rule target, ALL, 128 datasets
+  self     pairs  71% of 240 (ties   1)  datasets  70 up  25 down p=4e-06   lime vs shap only  90% of 78   rho  0.94
+  retrain  pairs  55% of 240 (ties 153)  datasets  24 up  12 down p=7e-02   lime vs shap only  48% of 78   rho  0.12
+  stable   pairs  67% of 240 (ties   2)  datasets  65 up  26 down p=5e-05   lime vs shap only  76% of 78   rho  0.50
+  fixed    pairs  69% of 240 (ties   0)  datasets  67 up  24 down p=7e-06   lime vs shap only  82% of 78   rho  0.00
+  truth    pairs  85% of 240 (ties   2)  datasets  86 up   7 down p=2e-18   lime vs shap only  88% of 78   rho  0.98
+
+action rule target, TRUSTED SCORER, 79 datasets
+  self     pairs  67% of 158 (ties   1)  datasets  41 up  18 down p=4e-03   lime vs shap only  91% of 49   rho  0.96
+  retrain  pairs  59% of 158 (ties  94)  datasets  21 up   6 down p=6e-03   lime vs shap only  49% of 49   rho  0.27
+  stable   pairs  60% of 158 (ties   2)  datasets  38 up  20 down p=2e-02   lime vs shap only  67% of 49   rho  0.07
+  fixed    pairs  64% of 158 (ties   0)  datasets  40 up  18 down p=5e-03   lime vs shap only  78% of 49   rho  0.00
+  truth    pairs  89% of 158 (ties   2)  datasets  58 up   3 down p=3e-14   lime vs shap only  89% of 49   rho  0.98
+
+action rule target, MOSTLY LOOKED UP, 13 datasets
+  self     pairs  44% of  25 (ties   0)  datasets   5 up   7 down p=8e-01   lime vs shap only  83% of  6   rho  0.97
+  retrain  pairs  58% of  25 (ties  13)  datasets   4 up   2 down p=7e-01   lime vs shap only  50% of  6   rho  0.73
+  stable   pairs  36% of  25 (ties   0)  datasets   3 up   7 down p=3e-01   lime vs shap only  50% of  6   rho -0.05
+  fixed    pairs  40% of  25 (ties   0)  datasets   4 up   6 down p=8e-01   lime vs shap only  67% of  6   rho  0.00
+  truth    pairs  92% of  25 (ties   0)  datasets  11 up   0 down p=1e-03   lime vs shap only 100% of  6   rho  0.98

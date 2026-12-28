@@ -1,0 +1,51 @@
+budget 50, seeds from 40 and 60
+
+MAIN: 128 datasets
+  1 size       rule 4.12  explainer 1.77  noise 2.16   p 1.2e-08 1.0e-07   True
+  2 direction  target 32.4  step 16.3   p 5.6e-19   target higher on 112   True
+  3 path       own 33.4  step 16.7   p 2.6e-18   own higher on 96   True
+
+WITHOUT PATH ON LGBM: 128 datasets
+  1 size       rule 4.14  explainer 1.64  noise 2.05   p 3.2e-08 6.9e-08   True
+  2 direction  target 32.1  step 16.5   p 5.2e-19   target higher on 113   True
+  3 path       own 33.4  step 16.7   p 2.6e-18   own higher on 96   True
+
+TRUSTED SCORER: 79 datasets
+  1 size       rule 8.15  explainer 2.42  noise 2.98   p 5.9e-06 5.1e-06   True
+  2 direction  target 46.4  step 28.5   p 2.0e-11   target higher on 66   True
+  3 path       own 50.7  step 27.1   p 8.6e-11   own higher on 53   True
+
+budget 25, seeds from 40 and 60
+
+MAIN: 128 datasets
+  1 size       rule 3.10  explainer 1.68  noise 2.14   p 7.4e-08 4.3e-05   True
+  2 direction  target 26.2  step 14.0   p 1.1e-16   target higher on 110   True
+  3 path       own 26.2  step 13.6   p 5.8e-18   own higher on 98   True
+
+WITHOUT PATH ON LGBM: 128 datasets
+  1 size       rule 3.23  explainer 1.36  noise 2.16   p 9.7e-10 3.0e-05   True
+  2 direction  target 26.0  step 13.9   p 5.6e-16   target higher on 108   True
+  3 path       own 26.2  step 13.6   p 5.8e-18   own higher on 98   True
+
+TRUSTED SCORER: 79 datasets
+  1 size       rule 6.21  explainer 2.56  noise 2.60   p 2.1e-05 3.3e-04   True
+  2 direction  target 41.7  step 23.0   p 1.6e-10   target higher on 68   True
+  3 path       own 41.9  step 22.5   p 1.6e-10   own higher on 52   True
+
+budget 100, seeds from 40 and 60
+
+MAIN: 128 datasets
+  1 size       rule 5.22  explainer 2.02  noise 2.10   p 1.5e-08 9.5e-10   True
+  2 direction  target 31.5  step 17.5   p 4.4e-19   target higher on 114   True
+  3 path       own 34.8  step 17.5   p 2.1e-18   own higher on 97   True
+
+WITHOUT PATH ON LGBM: 128 datasets
+  1 size       rule 5.24  explainer 1.84  noise 2.14   p 2.2e-08 9.7e-10   True
+  2 direction  target 31.5  step 17.3   p 5.7e-19   target higher on 113   True
+  3 path       own 34.8  step 17.5   p 2.1e-18   own higher on 97   True
+
+TRUSTED SCORER: 79 datasets
+  1 size       rule 9.46  explainer 2.63  noise 2.60   p 2.3e-05 1.5e-06   True
+  2 direction  target 45.0  step 28.7   p 2.0e-12   target higher on 71   True
+  3 path       own 49.3  step 29.4   p 5.5e-11   own higher on 55   True
+

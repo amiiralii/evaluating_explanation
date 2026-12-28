@@ -52,6 +52,40 @@ In Experiment 2's comparison with the fixed EZR, EZR is sole best on 79 datasets
 the original rules, on 8 when every method takes one step, and on 7 when every method
 uses the best rows' value (end of `tally.txt`).
 
+## The action rule, confirmed on new seeds
+
+The test was written in `README.md` and committed before seeds 40-79 were run.
+`confirm.txt` has every number. All three parts hold at budget 50 (p < 1e-6 each), and
+also without `path` on LightGBM, on the 79 trusted datasets, and at budgets 25 and 100.
+
+| labels | action rule change | explainer change | fresh seeds | gain, step / target | path gain, step / own value |
+|---:|---:|---:|---:|---:|---:|
+| 25 | 3.10 | 1.68 | 2.14 | 14.0 / 26.2 | 13.6 / 26.2 |
+| 50 | 4.12 | 1.77 | 2.16 | 16.3 / 32.4 | 16.7 / 33.4 |
+| 100 | 5.22 | 2.02 | 2.10 | 17.5 / 31.5 | 17.5 / 34.8 |
+
+The verdict on separation (model against explainer) is also unchanged at all three
+budgets on these seeds: it does not matter for true gain.
+
+## Which cheap measures predict the real gain (exploratory)
+
+`validity.py` asks whether a measure from seeds 0-19 orders two methods the way their
+real gains on seeds 40-79 do, over pairs that differ by more than 1. Half is chance.
+
+| measure | LIME vs SHAP, own / target rule | all pairs, own / step / target rule |
+|---|---:|---:|
+| self-graded gain | 80% / 90% | 83% / 59% / 71% |
+| stability (Experiment 3) | 50% / 76% | 74% / 44% / 67% |
+| retraining on top features (Experiment 1) | 53% / 48% | 55% / 57% / 55% |
+| no measure, always EZR then SHAP then LIME | 54% / 82% | 76% / 46% / 69% |
+| real gain on other seeds (ceiling) | 88% / 88% | 94% / 86% / 85% |
+
+* Self-grading ranks explainers of the SAME model well. It ranks methods on different
+  models poorly, because the EZR tree overstates its gains far more than LightGBM does.
+* Stability looks useful under Experiment 2's own rules only because EZR is both the
+  most stable and the best there. With one step for all it is no better than chance.
+* Retraining ties on two thirds of the pairs, so it seldom says anything.
+
 ## The symbolic split problem
 
 `tools/ezr.py` used to score symbolic cuts by counting y values as symbols, so nearly
@@ -67,6 +101,14 @@ median gain goes from 15.0 to 39.3, against 40.9 for SHAP. So Experiment 2's
 "SHAP beats EZR on complete configuration tables" was mostly this problem.
 
 ## What not to trust
+
+* New seeds rule out luck in the splits, not in the choice of datasets. The same 128
+  files are used throughout.
+* The `target` rule uses the best labelled rows, which no explanation supplies. It helps
+  random advice too (median 6.6). So it shows that the value matters, not that LIME or
+  SHAP can state it. Only `path` states a value itself.
+* `validity.py` was written after seeing seeds 0-39, with no rule fixed in advance. On the
+  13 mostly looked-up datasets it has only 27 pairs, too few to rank the measures.
 
 * The noise row compares different splits, while the swaps compare cells on the
   same splits, so noise is a strict yardstick. With chance removed the model still
