@@ -139,3 +139,12 @@ if __name__ == "__main__":
       w = top({x:own[d][x] for x in (k,"lime","shap")}, reverse=True); c.update(w)
       if len(w) == 1: s.update(w)
     print(f"\nexperiment2's comparison with {k}: best {dict(c)}  sole {dict(s)}")
+  print("\nexperiment2's four methods with the fixed ezr, one action rule for all (own: experiment2's rules)")
+  for u in ("own","step","target"):
+    c, s = Counter(), Counter()
+    for d in al:
+      w = top({x: a[d]["truth",u,m,k] for x,m,k in (("ezr","tree","path"),("lime","lgbm","lime"),
+              ("shap","lgbm","shap"),("rand","lgbm","rand"))}, reverse=True)
+      c.update(w)
+      if len(w) == 1: s.update(w)
+    print(f"  {u:7}", "  ".join(f"{x} {c[x]:3}/{s[x]:3}" for x in ("ezr","lime","shap","rand")), "  (among best / sole best)")

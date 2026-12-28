@@ -134,6 +134,11 @@ TREE CHANGED BY THE REPAIR: judge=truth, rule=own   (among best / sole best / me
   tree   path  79/ 45/ 27.8  lime  35/  0/ 14.9  shap  37/  1/ 14.0  rand   2/  0/ -0.5
   lgbm   path  68/ 43/ 31.0  lime  32/  2/ 15.6  shap  39/  5/ 14.8  rand   3/  0/ -0.5
 
-experiment2's comparison with ezr0: best {'shap': 55, 'ezr0': 90, 'lime': 48}  sole {'ezr0': 65, 'shap': 9, 'lime': 4}
+experiment2's comparison with ezr0: best {'ezr0': 90, 'lime': 48, 'shap': 55}  sole {'ezr0': 65, 'shap': 9, 'lime': 4}
 
 experiment2's comparison with ezr: best {'ezr': 109, 'shap': 42, 'lime': 35}  sole {'ezr': 80, 'lime': 3, 'shap': 6}
+
+experiment2's four methods with the fixed ezr, one action rule for all (own: experiment2's rules)
+  own     ezr 109/ 79  lime  35/  2  shap  44/  6  rand   3/  0   (among best / sole best)
+  step    ezr  82/  8  lime  92/ 10  shap 100/ 16  rand   5/  0   (among best / sole best)
+  target  ezr  95/  7  lime  82/  2  shap 116/ 15  rand   5/  0   (among best / sole best)

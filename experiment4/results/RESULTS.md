@@ -48,6 +48,10 @@ With the same step rule on the repaired tree, median gains are path 15.5, LIME
 all three gain 27 to 29. The advantage is in WHAT VALUE to move to, not in which
 explainer names the feature.
 
+In Experiment 2's comparison with the fixed EZR, EZR is sole best on 79 datasets under
+the original rules, on 8 when every method takes one step, and on 7 when every method
+uses the best rows' value (end of `tally.txt`).
+
 ## The symbolic split problem
 
 `tools/ezr.py` used to score symbolic cuts by counting y values as symbols, so nearly
