@@ -42,3 +42,23 @@ is unchanged.
     python3 experiment4/experiment4_separate.py -f data/optimize/misc/auto93.csv
     sh experiment4/sweep.sh                           # both seed sets, all datasets
     python3 experiment4/experiment4_tally.py          # applies the rule above
+
+## Confirming the action rule (written before seeds 40-79 were run)
+
+Seeds 0-39 suggested that WHAT VALUE an explanation moves a feature to matters more
+than which explainer or model names the feature. That was exploratory. `confirm.py`
+tests it on seeds 40-59 and 60-79, judge `truth`, models `tree` and `lgbm`,
+explainers `path`, `lime`, `shap`, one number per dataset, budget 50. All three
+must hold, each by a paired one-sided Wilcoxon over datasets at p < 0.01:
+
+1. **size**: the mean |change| from `step` to `target` (same model, same explainer)
+   exceeds both the explainer swap and the noise between the two seed sets;
+2. **direction**: `target` gains more than `step`, averaged over the same cells;
+3. **path**: on `tree`, `path` gains more with its `own` leaf value than with `step`.
+
+If 1 fails, the action rule is not the larger factor and the paper must say so. If
+only 2 or 3 fails, the paper reports the size without claiming that direction.
+The test is repeated without `path` on `lgbm`, on datasets with a trusted scorer
+(`orc_r` >= 0.9), and at budgets 25 and 100. Those are reported, not used to rescue a
+failed main test. New seeds only rule out luck in the splits. The 128 datasets are
+the same, so this says nothing about new datasets.
