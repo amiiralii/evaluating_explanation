@@ -326,11 +326,11 @@ def treeCuts(col, rows, Y:callable, Klass:callable):
 
 ## Re-writing _symCuts to return binary splits
 def _symCuts(at, xys, Y, Klass) -> (float, list[Op]):
-    "Cuts for symbolic column (binary split)."
-    unique_vals = set(x for x, _ in xys)
+    "Cuts for symbolic column (binary split), scored by Klass as _numCuts does."
+    unique_vals = sorted(set(x for x, _ in xys), key=str)
     spread, cuts = big, []
     for val in unique_vals:
-        left, right = Sym(), Sym()
+        left, right = Klass(), Klass()
         [add(left if x == val else right, y) for x, y in xys]
         if left.n >= the.leaf and right.n >= the.leaf:
             now = (left.n * div(left) + right.n * div(right)) / (left.n + right.n)

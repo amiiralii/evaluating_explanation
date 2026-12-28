@@ -6,8 +6,8 @@ Experiment 2 compares EZR explaining its own tree with LIME and SHAP explaining
 LightGBM, so a win can come from the model or from the explainer. Here every
 explainer explains every model, on the same splits, labels and test points:
 
-    models      tree0  the ezr tree exactly as tools/ezr.py grows it
-                tree   the same, but symbolic cuts scored by the sd of y (see Cuts)
+    models      tree0  the ezr tree with the original symbolic cuts (see Cuts0)
+                tree   the ezr tree as tools/ezr.py grows it, cuts scored by sd of y
                 lgbm   LightGBM, as in experiment2
     explainers  path   the first test the row fails on the way to the best leaf.
                        lgbm has no path, so it gets a surrogate: a tree grown on
@@ -99,12 +99,12 @@ def real(t, data, code, row) -> tuple:
   return t.memo[q]
 
 # ## Models -----------------------------------------------------------
-def Cuts(at, xys, Y, Klass) -> tuple:
-  """Best symbolic cut by the sd of y, as _numCuts does. tools/ezr.py counts y values
-  as symbols instead, so nearly every cut ties when y is continuous."""
+def Cuts0(at, xys, Y, Klass) -> tuple:
+  """Symbolic cuts as tools/ezr.py scored them before the fix: y values counted as
+  symbols, so nearly every cut ties when y is continuous. Needs PYTHONHASHSEED=0."""
   spread, cuts = big, []
-  for val in sorted(set(x for x,_ in xys), key=str):
-    left, right = Klass(), Klass()
+  for val in set(x for x,_ in xys):
+    left, right = Sym(), Sym()
     for x,y in xys: add(left if x == val else right, y)
     if left.n >= the.leaf and right.n >= the.leaf:
       now = (left.n*div(left) + right.n*div(right)) / (left.n + right.n)
@@ -112,9 +112,9 @@ def Cuts(at, xys, Y, Klass) -> tuple:
   return spread, cuts
 
 def Ezr(data, code, labels, fix, Y=None) -> o:
-  "Regression tree over the bought rows; fix scores symbolic cuts by sd."
+  "Regression tree over the bought rows; not fix uses the original symbolic cuts."
   was = ezr._symCuts
-  if fix: ezr._symCuts = Cuts
+  if not fix: ezr._symCuts = Cuts0
   try: tree = Tree(clone(data, labels), Y=Y)
   finally: ezr._symCuts = was
   pos = {c.at:j for j,c in enumerate(data.cols.x)}
