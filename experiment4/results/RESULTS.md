@@ -67,6 +67,29 @@ also without `path` on LightGBM, on the 79 trusted datasets, and at budgets 25 a
 The verdict on separation (model against explainer) is also unchanged at all three
 budgets on these seeds: it does not matter for true gain.
 
+## Does the action rule matter on measured outcomes? Yes, for numeric settings
+
+On the 13 datasets where at least 80% of Experiment 2's changes are looked up, the
+action rule changes nothing (gain 41.1 with `step`, 40.0 with `target`), so the main
+result leans on the forest. `lookup.py` tests it without the forest. It snaps the step
+to a value that exists in the table and keeps only the cases where both changed rows are
+in the table. Its test was committed before the run (`lookup.csv`, `lookup.txt`).
+
+* **The test passes**: 46 datasets have 30 or more such cases, and `target` beats `step`
+  (p = 0.0076). The overall medians are close, 15.2 against 14.2, and `target` is higher
+  on 27 datasets and lower on 19.
+* **The effect sits in numeric settings** (split made afterwards). On the 18 all-numeric
+  datasets the measured gain goes from 28.4 to 60.9, higher on 16. On the 13
+  all-symbolic ones it goes from 1.5 to 0.0, higher on 4.
+* **Why**: a symbolic setting offers few other values, often one. On all-symbolic
+  datasets both rules propose the same value in a median 95% of cases. On the 13 mostly
+  looked-up datasets it is 96%.
+* `lookup.py` tries only an explanation's first feature, so a `target` equal to the
+  current value counts as no change and gains 0. That works against `target`.
+
+The same split appears in `confirm.txt`: at 50 labels `target` gains 32.6 against 18.0 on
+numeric datasets, 28.8 against 8.9 on mixed ones, and 42.4 against 42.7 on symbolic ones.
+
 ## Which cheap measures predict the real gain (exploratory)
 
 `validity.py` asks whether a measure from seeds 0-19 orders two methods the way their

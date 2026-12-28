@@ -35,15 +35,30 @@ def test(title, ds, a, b, cells) -> None:
   print(f"  3 path       own {median(own):.1f}  step {median(one):.1f}   p {less(own,one):.1e}"
         f"   own higher on {sum(x>y for x,y in zip(own,one))}   {ok[2]}")
 
+def kinds() -> dict:
+  "{dataset: numeric, symbolic or mixed}, by its x columns."
+  out = {}
+  for f in (HERE.parent/"data/optimize").glob("*/*.csv"):
+    x = [c.strip() for c in next(csv.reader(open(f))) if c.strip()[-1] not in "+-X"]
+    n = sum(c[0].isupper() for c in x)
+    out[f.stem] = "numeric" if n == len(x) else "mixed" if n else "symbolic"
+  return out
+
 if __name__ == "__main__":
   B, s1, s2 = (sys.argv[1:] + ["50","40","60"][len(sys.argv)-1:])[:3]
   t.B  = B
   a, b = t.load(s1), t.load(s2)
-  orc  = {r["dataset"]: float(r["orc_r"]) for r in csv.DictReader(
-          open(HERE.parent/"experiment2/results/original_splits/experiment2_results_full.csv"))}
+  e2   = {r["dataset"]: r for r in csv.DictReader(
+          open(HERE.parent/"experiment2/results/experiment2_results_full.csv"))}
+  orc  = {d: float(r["orc_r"]) for d,r in e2.items()}
   al   = sorted(a)
   every = [(m,x) for m in ("tree","lgbm") for x in ("path","lime","shap")]
   print(f"budget {B}, seeds from {s1} and {s2}")
   test("MAIN", al, a, b, every)
   test("WITHOUT PATH ON LGBM", al, a, b, [c for c in every if c != ("lgbm","path")])
   test("TRUSTED SCORER", [d for d in al if orc[d] >= .9], a, b, every)
+  # added after the main test had passed
+  test("AFTERWARDS: MOSTLY LOOKED UP", [d for d in al if float(e2[d]["exact_pct"]) >= 80], a, b, every)
+  k = kinds()
+  for n in ("numeric","mixed","symbolic"): test("AFTERWARDS: ALL SETTINGS "+n.upper() if n != "mixed" else "AFTERWARDS: MIXED",
+                                                [d for d in al if k[d] == n], a, b, every)

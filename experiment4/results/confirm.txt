@@ -15,6 +15,26 @@ TRUSTED SCORER: 79 datasets
   2 direction  target 46.4  step 28.5   p 2.0e-11   target higher on 66   True
   3 path       own 50.7  step 27.1   p 8.6e-11   own higher on 53   True
 
+AFTERWARDS: MOSTLY LOOKED UP: 13 datasets
+  1 size       rule 0.27  explainer 1.39  noise 1.27   p 1.0e+00 9.9e-01   False
+  2 direction  target 40.0  step 41.1   p 3.4e-01   target higher on 8   False
+  3 path       own 41.6  step 41.6   p 5.0e-01   own higher on 1   False
+
+AFTERWARDS: ALL SETTINGS NUMERIC: 39 datasets
+  1 size       rule 9.49  explainer 3.86  noise 2.98   p 3.0e-04 2.2e-06   True
+  2 direction  target 32.6  step 18.0   p 1.6e-10   target higher on 37   True
+  3 path       own 37.0  step 18.9   p 6.8e-08   own higher on 36   True
+
+AFTERWARDS: MIXED: 70 datasets
+  1 size       rule 5.41  explainer 1.39  noise 1.86   p 4.0e-08 8.6e-06   True
+  2 direction  target 29.7  step 9.0   p 9.8e-12   target higher on 63   True
+  3 path       own 29.0  step 7.5   p 8.3e-12   own higher on 58   True
+
+AFTERWARDS: ALL SETTINGS SYMBOLIC: 19 datasets
+  1 size       rule 0.35  explainer 1.25  noise 1.22   p 9.9e-01 1.0e+00   False
+  2 direction  target 42.2  step 42.5   p 8.4e-02   target higher on 12   False
+  3 path       own 41.6  step 41.6   p 1.4e-01   own higher on 2   False
+
 budget 25, seeds from 40 and 60
 
 MAIN: 128 datasets
@@ -32,6 +52,26 @@ TRUSTED SCORER: 79 datasets
   2 direction  target 41.7  step 23.0   p 1.6e-10   target higher on 68   True
   3 path       own 41.9  step 22.5   p 1.6e-10   own higher on 52   True
 
+AFTERWARDS: MOSTLY LOOKED UP: 13 datasets
+  1 size       rule 0.47  explainer 2.56  noise 2.88   p 1.0e+00 9.9e-01   False
+  2 direction  target 35.7  step 36.8   p 2.3e-01   target higher on 9   False
+  3 path       own 36.7  step 36.7   p 2.5e-01   own higher on 2   False
+
+AFTERWARDS: ALL SETTINGS NUMERIC: 39 datasets
+  1 size       rule 7.48  explainer 3.24  noise 2.86   p 2.0e-05 1.3e-04   True
+  2 direction  target 22.6  step 16.7   p 7.1e-07   target higher on 31   True
+  3 path       own 26.7  step 14.4   p 1.7e-07   own higher on 36   True
+
+AFTERWARDS: MIXED: 70 datasets
+  1 size       rule 3.96  explainer 1.31  noise 1.97   p 8.0e-07 1.4e-04   True
+  2 direction  target 25.4  step 6.9   p 1.8e-11   target higher on 64   True
+  3 path       own 24.2  step 5.1   p 6.1e-12   own higher on 60   True
+
+AFTERWARDS: ALL SETTINGS SYMBOLIC: 19 datasets
+  1 size       rule 0.43  explainer 1.61  noise 1.86   p 1.0e+00 1.0e+00   False
+  2 direction  target 40.9  step 41.1   p 1.8e-02   target higher on 15   False
+  3 path       own 35.1  step 35.1   p 1.4e-01   own higher on 2   False
+
 budget 100, seeds from 40 and 60
 
 MAIN: 128 datasets
@@ -48,4 +88,24 @@ TRUSTED SCORER: 79 datasets
   1 size       rule 9.46  explainer 2.63  noise 2.60   p 2.3e-05 1.5e-06   True
   2 direction  target 45.0  step 28.7   p 2.0e-12   target higher on 71   True
   3 path       own 49.3  step 29.4   p 5.5e-11   own higher on 55   True
+
+AFTERWARDS: MOSTLY LOOKED UP: 13 datasets
+  1 size       rule 0.14  explainer 1.11  noise 1.61   p 1.0e+00 9.9e-01   False
+  2 direction  target 41.8  step 42.6   p 4.7e-02   target higher on 10   False
+  3 path       own 42.9  step 42.9   p 5.0e-01   own higher on 1   False
+
+AFTERWARDS: ALL SETTINGS NUMERIC: 39 datasets
+  1 size       rule 9.57  explainer 4.58  noise 2.44   p 9.1e-04 7.3e-08   True
+  2 direction  target 34.4  step 19.6   p 1.3e-10   target higher on 35   True
+  3 path       own 39.9  step 21.4   p 4.2e-08   own higher on 37   True
+
+AFTERWARDS: MIXED: 70 datasets
+  1 size       rule 6.30  explainer 1.39  noise 1.61   p 1.2e-08 8.5e-08   True
+  2 direction  target 31.1  step 9.3   p 6.1e-12   target higher on 64   True
+  3 path       own 30.1  step 7.0   p 1.2e-11   own higher on 58   True
+
+AFTERWARDS: ALL SETTINGS SYMBOLIC: 19 datasets
+  1 size       rule 0.26  explainer 2.01  noise 2.34   p 9.9e-01 1.0e+00   False
+  2 direction  target 43.2  step 43.2   p 5.7e-02   target higher on 15   False
+  3 path       own 42.9  step 42.9   p 1.4e-01   own higher on 2   False
 

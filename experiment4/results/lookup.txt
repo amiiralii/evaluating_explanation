@@ -1,0 +1,3 @@
+128 datasets, 46 with 30 or more measured cases where the rules differ
+median gain: step 14.2, target 15.2; target higher on 27, lower on 19; p=7.6e-03
+median share of cases where both rules propose the same value: 0.08
