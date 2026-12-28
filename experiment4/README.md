@@ -30,11 +30,11 @@ added after the sweep.
 
 ## Two trees
 
-`tools/ezr.py` scores a symbolic cut by counting y values as symbols. Continuous y
-values are almost all distinct, so nearly every cut ties and the choice says little
-about y. `tree0` keeps that; `tree` scores symbolic cuts by the sd of y, as numeric
-cuts already are. `symcuts_check.py` measures the difference. `tools/ezr.py` itself
-is unchanged.
+`tools/ezr.py` used to score a symbolic cut by counting y values as symbols. Continuous
+y values are almost all distinct, so nearly every cut tied and the choice said little
+about y. `tree0` keeps that; `tree` scores symbolic cuts by the sd of y, as numeric cuts
+already were. `symcuts_check.py` measures the difference. `tools/ezr.py` was changed to
+match `tree` after the sweep of seeds 0-39.
 
 ## Run
 

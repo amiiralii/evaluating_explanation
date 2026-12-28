@@ -14,17 +14,17 @@ the question: if each method may keep only K features, does a model retrained
 2. FIXING K, BEFORE ANY REPEAT   (10 ezr trees, each on a random half)
 ==============================================================================
    tree  1    4 features  ####  Clndrs Volume Model origin
-   tree  2    4 features  ####  Clndrs Volume Model origin
+   tree  2    3 features  ###   Volume Model origin
    tree  3    3 features  ###   Volume Model origin
    tree  4    4 features  ####  Clndrs Volume Model origin
    tree  5    3 features  ###   Volume Model origin
    tree  6    2 features  ##    Volume Model
-   tree  7    2 features  ##    Volume Model
-   tree  8    3 features  ###   Clndrs Volume Model
-   tree  9    2 features  ##    Volume Model
-   tree 10    3 features  ###   Clndrs Volume Model
+   tree  7    3 features  ###   Volume Model origin
+   tree  8    4 features  ####  Clndrs Volume Model origin
+   tree  9    3 features  ###   Volume Model origin
+   tree 10    4 features  ####  Clndrs Volume Model origin
 
-K = median of [4, 4, 3, 4, 3, 2, 2, 3, 2, 3] = 3   (out of 4 x columns)
+K = median of [4, 3, 3, 4, 3, 2, 3, 4, 3, 4] = 3   (out of 4 x columns)
 only the COUNT is kept. which features those trees used is thrown away, so K
 says how many features a good explanation may name, not which ones.
 
@@ -57,15 +57,15 @@ n:  18   win:    0     if Volume > 112
 n:  15   win:   10     |  if Volume <= 156
 n:  10   win:   19     |  |  if Model > 78
 n:   7   win:   24     |  |  |  if Volume <= 141
-n:   4   win:   36     |  |  |  |  if Volume <= 134;
-n:   3   win:    8     |  |  |  |  if Volume > 134;
+n:   4   win:   37     |  |  |  |  if origin != 1;
+n:   3   win:    7     |  |  |  |  if origin == 1;
 n:   3   win:    6     |  |  |  if Volume > 141;
 n:   5   win:   -7     |  |  if Model <= 78;
 n:   3   win:  -47     |  if Volume > 156;
 
-Used:  Volume Model
+Used:  Volume Model origin
 
-this tree splits on 2 features; K is 3.
+this tree splits on 3 features; K is 3.
 since that is not more than K, MDI's top K will contain every one of them, and
 retraining ezr on them grows this SAME tree: ezr-on-ezr scores 0 by construction.
 
@@ -76,11 +76,10 @@ lightgbm, same labels, same target, all features: lime and shap explain this one
 ==============================================================================
 
 [ezr]  mean decrease in impurity over the ezr tree's splits
-               Volume ##############################    0.6614  KEEP
-                Model ######........................    0.1413  KEEP
-               Clndrs ..............................    0.0000  KEEP
-               origin ..............................    0.0000      
-   2 features score exactly 0, so some KEEPs above were picked at random among them
+               Volume ##############################    0.6422  KEEP
+                Model #######.......................    0.1413  KEEP
+               origin #.............................    0.0225  KEEP
+               Clndrs ..............................    0.0000      
 
 [lime]  mean |lime weight| over 20 train rows, on lightgbm
                 Model ##############################    2.1076  KEEP
@@ -104,10 +103,10 @@ lightgbm, same labels, same target, all features: lime and shap explain this one
 6. WHO KEPT WHAT   (K = 3; # kept, . dropped)
 ==============================================================================
                        ezr  lime  shap  rand
-            Clndrs       #     .     .     #
+            Clndrs       .     .     .     #
             Volume       #     #     #     #
              Model       #     #     #     #
-            origin       .     #     #     .
+            origin       #     #     #     .
 features no method kept: 0
 
 ==============================================================================
@@ -128,7 +127,7 @@ for reference: the best row in the test half is win 78.6
 
 --- learner: lgbm --------------------------------------------------------
        all features  picks   63.7   77.7   56.9   32.5   44.1   best   77.7  ################....
-        ezr's top 3  picks   63.7   56.9   32.5   44.1   77.7   best   77.7  ################....
+        ezr's top 3  picks   63.7   77.7   56.9   32.5   44.1   best   77.7  ################....
        lime's top 3  picks   63.7   77.7   56.9   32.5   44.1   best   77.7  ################....
        shap's top 3  picks   63.7   77.7   56.9   32.5   44.1   best   77.7  ################....
        rand's top 3  picks   63.7   56.9   32.5   44.1   77.7   best   77.7  ################....

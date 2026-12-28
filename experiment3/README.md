@@ -31,7 +31,8 @@ Requires the existing environment's `numpy`, `lightgbm`, `shap`, `lime`, and
 `sympy` (imported by `tools/ezr.py`). Set `PYTHON=/path/to/python` for the runners
 to use another environment. Runner paths work from any working directory.
 
-The full sweep completed on all **128 datasets** on October 5, 2026.
+The full sweep completed on all **128 datasets** on October 5, 2026, and again
+on December 27, 2026 with EZR's symbolic splits fixed.
 Results are in `results/experiment3_results.csv`; `results/RESULTS.md` records the run
 settings, summary and interpretation limits. To rerun:
 

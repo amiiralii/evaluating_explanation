@@ -3,8 +3,8 @@
 `sh experiment4/sweep.sh 11`, 128 datasets, seeds 0-19 and 20-39, 20 points per
 repeat, 50 labels. 13 minutes on battery. `cells_b50_s*.csv` holds every repeat;
 `python3 experiment4/experiment4_tally.py` produces `tally.txt`. The cells that
-Experiment 2 also has (tree0 path, and LIME, SHAP and random on LightGBM, rule
-`own`) match its published medians on all 128 datasets.
+Experiment 2 also has (rule `own`: path on both trees, and LIME, SHAP and random on
+LightGBM) match its original and rerun medians on all 128 datasets.
 
 ## The rule's verdict: separating model from explainer does not matter
 
@@ -50,8 +50,9 @@ explainer names the feature.
 
 ## The symbolic split problem
 
-`tools/ezr.py` scores symbolic cuts by counting y values as symbols, so nearly all
-cuts tie when y is continuous. Scoring by the sd of y instead (`symcuts_check.txt`,
+`tools/ezr.py` used to score symbolic cuts by counting y values as symbols, so nearly
+all cuts tied when y was continuous. This was fixed there on 2026-12-27; `tree0` keeps
+the original. Scoring by the sd of y instead (`symcuts_check.txt`,
 83 datasets with symbolic columns) lifts the median correlation with unseen rows
 from 0.31 to 0.64. It improves by more than 0.1 on 59 datasets and worsens by that
 much on none. X264 goes from 0.03 to 0.95.
@@ -71,4 +72,4 @@ median gain goes from 15.0 to 39.3, against 40.9 for SHAP. So Experiment 2's
   follows LightGBM only moderately.
 * The mean effects of the action rule are far larger than its medians: a few
   datasets move a great deal.
-* Experiments 1 and 3 still use the original symbolic cuts.
+* `c7/` still holds results from the original symbolic cuts.

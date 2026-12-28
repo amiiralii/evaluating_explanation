@@ -1,10 +1,14 @@
 # Experiment 1 / Global / C1, C4: do an explainer's top K features carry the signal?
 
 `sh experiment1/sweep.sh 12` over 128 MOOT datasets, 20 repeats, Budget 50 labels,
-Check 5, LIME averaged over 20 train rows, `PYTHONHASHSEED=0`. About 56 minutes
-wall clock. Final report in `experiment1_results.csv`, the same plus K, n and the full
+Check 5, LIME averaged over 20 train rows, `PYTHONHASHSEED=0`. Final report in `experiment1_results.csv`, the same plus K, n and the full
 models' scores in `experiment1_results_full.csv`, worked examples of one repeat in
 `experiment1_trace_X264.txt` (informative) and `experiment1_trace_auto93.txt` (flat).
+
+**Rerun on 2026-12-27 with EZR's symbolic splits fixed** (`_symCuts` in
+`tools/ezr.py` used to count continuous y values as symbols, so nearly every cut
+tied). Everything below uses the fixed EZR. The original results are in
+`original_splits/` and are quoted beside the new ones where they matter.
 
 ## What is measured
 
@@ -28,59 +32,55 @@ methods `tools/stats.top` could not separate from the best.
 
 ## Results
 
-"wins" counts datasets where a method is among the statistically best.
+Wins count datasets where a method is among the statistically best. "Separated" are
+the datasets with K < n where random is not among the best on LightGBM.
 
-| group                               |   n | learner | ezr | lime | shap | rand |
-|-------------------------------------|----:|---------|----:|-----:|-----:|-----:|
-| all datasets, wins                  | 128 | ezr     |  98 |  119 |  114 |   76 |
-|                                     |     | lgbm    |  92 |  124 |  122 |   71 |
-| all datasets, mean change           |     | ezr     | 0.0*|  1.3 |  0.8 | -2.4 |
-|                                     |     | lgbm    |-3.1 | -0.7 | -0.6 | -7.3 |
-| K < n, rand separated on lgbm, wins |  57 | ezr     | 35* |   51 |   49 |   16 |
-|                                     |     | lgbm    |  25 |   54 |   52 |    0 |
-| K < n, rand separated on lgbm, mean |     | ezr     | 0.0*|  2.4 |  1.8 | -5.2 |
-|                                     |     | lgbm    |-6.8 | -1.3 | -1.2 |-16.0 |
+| group, retrained on LightGBM | tree     |   n |  ezr | lime | shap |  rand |
+|------------------------------|----------|----:|-----:|-----:|-----:|------:|
+| all datasets, wins           | original | 128 |   92 |  124 |  122 |    71 |
+|                              | fixed    | 128 |  111 |  119 |  119 |    78 |
+| all datasets, mean change    | original |     | -3.1 | -0.7 | -0.6 |  -7.3 |
+|                              | fixed    |     | -1.0 | -0.4 | -0.4 |  -6.6 |
+| separated, wins              | original |  57 |   25 |   54 |   52 |     0 |
+|                              | fixed    |  50 |   34 |   43 |   43 |     0 |
+| separated, mean change       | original |     | -6.8 | -1.3 | -1.2 | -16.0 |
+|                              | fixed    |     | -2.6 | -0.8 | -0.9 | -17.0 |
+
+Retrained on the EZR tree (fixed), wins are ezr 116\*, lime 118, shap 117, rand 72 and
+mean changes 0.0\*, 0.0, 0.0, -4.2.
 
 \* the ezr-on-ezr cell is 0 by construction; see below.
 
-The "separated" rows use the 57 datasets where random is not among the best on
-LightGBM, for both learners. `experiment1_tally.csv` has the same counts per learner,
-with the subset defined per learner instead (52 datasets for the ezr learner),
-and per dataset family: for each method, how often it is among the best
-(`_best`) and how often it is the only best (`_sole`). `ezr_best` on
-`learner=ezr` counts the constant-0 cell, not skill. Regenerate it with
+LIME's and SHAP's own numbers move too, because K comes from EZR's trees and the fix
+changes K. `experiment1_tally.csv` has the counts per learner and per dataset family.
+Regenerate it with
 `python3 experiment1/experiment1_tally.py > experiment1/results/experiment1_tally.csv`.
 
-**Headline.** LIME and SHAP pick the most representative features, and they are
-nearly indistinguishable from each other. On the 57 datasets where the random
-control is separated from the best, the LIME and SHAP feature sets lose about 1
-win unit when LightGBM is retrained on them; ezr's MDI features lose 6.8, and
-random loses 16. Ezr's features are clearly better than random, but not as
-good as LIME's or SHAP's.
+**Headline.** All three explainers pick features that carry most of the signal. LIME
+and SHAP still keep slightly more of it than EZR on LightGBM, 0.8 to 0.9 win units lost
+against 2.6 on the separated datasets, but the gap was about 5.5 before the fix and is
+now about 1.8. Random loses 17.
 
-LIME and SHAP's features also *help* the ezr tree: its score rises on 24 datasets
-with LIME's top K and on 16 with SHAP's, falling on only 2 each. A greedy tree grown
-on 50 labels benefits from being kept away from features that look useful in
-those 50 rows but are not.
+**A finding that did not survive.** The original run suggested that LIME's and SHAP's
+features help the EZR tree: its score rose on 24 datasets with LIME's top K and 16 with
+SHAP's. With the fix it rises on 1 and 0. The features were making up for poor splits.
 
 ## The split that matters
 
-| family        |  n | lgbm learner wins: ezr / lime / shap / rand | mean ezr / lime / shap / rand |
-|---------------|---:|---------------------------------------------|-------------------------------|
-| binary_config | 12 |  0 / 11 / 10 /  0                            | -22.8 / -4.7 / -4.6 / -48.6   |
-| config        | 35 | 27 / 35 / 35 / 16                            |  -2.5 / -0.6 / -0.3 /  -3.9   |
-| hpo           | 35 | 28 / 35 / 35 / 29                            |  -0.6 / -0.1 /  0.1 /  -0.2   |
+| family, LightGBM learner |  n | tree     | wins ezr / lime / shap / rand | mean ezr / lime / shap / rand |
+|---------------|---:|----------|-------------------------------|-------------------------------|
+| binary_config | 12 | original |  0 / 11 / 10 /  0             | -22.8 / -4.7 / -4.6 / -48.6   |
+|               |    | fixed    |  2 / 11 / 10 /  0             |  -9.4 / -3.0 / -3.1 / -48.6   |
+| config        | 35 | original | 27 / 35 / 35 / 16             |  -2.5 / -0.6 / -0.3 /  -3.9   |
+|               |    | fixed    | 32 / 32 / 34 / 16             |  -0.2 / -0.3 / -0.2 /  -2.0   |
+| hpo           | 35 | original | 28 / 35 / 35 / 29             |  -0.6 / -0.1 /  0.1 /  -0.2   |
+|               |    | fixed    | 35 / 35 / 35 / 33             |   0.2 /  0.1 /  0.2 /   0.0   |
 
-Most of the gap comes from the wide feature models. On the 12 `binary_config`
-files (88 to 1,044 columns, K of 8 to 10) ezr's features are never among
-the best on LightGBM and cost it 23 win units on average; LIME and SHAP cost
-under 5, random costs 49. A 50-label tree sees only a handful of splits, so MDI
-has nothing to say about most of hundreds of columns, and its tail is noise.
-The worst single cases are SS-P (-40.8 for ezr against 0.0 for LIME and SHAP)
-and the FM/FFM feature models.
-
-The `hpo` family says nothing: every method, random included, is within a
-fraction of a win unit of the full model. Its 35 datasets inflate every win count.
+What remains of the gap sits in the wide feature models. On the 12 `binary_config` files
+(88 to 1,044 columns, K of 8 to 10) EZR's features cost LightGBM 9 win units, against 3
+for LIME and SHAP. A 50-label tree has only a handful of splits, so its importance
+scores say nothing about most of hundreds of columns. The `hpo` family barely tells the
+methods apart, and its 35 datasets inflate every win count.
 
 ## What not to trust
 
@@ -88,19 +88,19 @@ fraction of a win unit of the full model. Its 35 datasets inflate every win coun
   When a tree uses K or fewer features, MDI's top K contains all of them, and the
   retrained tree is the same tree. K comes from ezr's own trees, so that is the
   usual case. `e_ezr` is constant 0 and `top()` counts it as best whenever the
-  others are at or below 0, which is where its 98 "wins" come from. Compare ezr
+  others are at or below 0, which is where its 116 "wins" come from. Compare ezr
   only through `l_ezr`, and compare LIME and SHAP through `e_lime`, `e_shap`.
-* **The score is coarse.** The best of 5 picks from half the data often lands
-  on the same good row whatever the features, so 75 datasets have all four
-  medians at exactly 0 on the ezr learner and 50 on LightGBM. `top()` then ties
-  everything, and random is "best" on 71 to 76 datasets. Read the wins only on
-  the 57-dataset subset where random is separated. A finer score (the mean of the
-  top 5, or `-C 1`) would separate more datasets; it has not been run.
-* **K = n on 22 datasets** (11 Health files, 8 SS files, 3 wc files). Every
-  method keeps every feature and every change is 0. They are in the "all
-  datasets" rows only.
-* **Ceiling.** Full LightGBM already scores 100 on 21 datasets and the full tree
-  on 17, so a reduced model can tie but never improve there.
+* **The score is coarse.** The best of 5 picks from half the data often lands on the
+  same good row whatever the features, so 77 datasets have all four medians at
+  exactly 0 on the ezr learner and 63 on LightGBM. `top()` then ties everything, and
+  random is "best" on 72 to 78 datasets. Read the wins only on the 50 separated
+  datasets. A finer score (the mean of the top 5, or `-C 1`) has not been run.
+* **The separated subset differs between the two runs** (57 and 50 datasets), so its
+  rows are not a paired comparison. The all-datasets rows are.
+* **K = n on 36 datasets** (25 hpo files, 11 config files), up from 22 before the fix.
+  Every method keeps every feature there and every change is 0.
+* **Ceiling.** Full LightGBM already scores 100 on 19 datasets and the full tree
+  on 19, so a reduced model can tie but never improve there.
 * **K favours ezr.** K is how many features ezr's trees need, not how many
   LightGBM needs. ezr's features still lose; a K chosen by LightGBM might widen
   the gap or close it.

@@ -5,12 +5,13 @@ repeat, Budget 50 labels, step 1 sd. Final report in `experiment2_results.csv`, 
 plus exact% and orc-r in `experiment2_results_full.csv`, a worked example of one repeat in
 `experiment2_trace_auto93.txt`.
 
-The sweep pins `PYTHONHASHSEED` because ezr picks a symbolic cut by iterating a
-set of strings, so without it ties break differently every run and the ezr column
-moves by a few win units. Two full sweeps with it pinned are byte identical. The
-numbers below were produced before that was found, so a rerun can shift the ezr
-column slightly on datasets with symbolic columns; the win tally is unchanged at
-ezr 91, lime 48, shap 56, rand 3.
+**Rerun on 2026-12-27 with EZR's symbolic splits fixed** (`_symCuts` in
+`tools/ezr.py` used to count continuous y values as symbols, so nearly every cut
+tied). Everything below uses the fixed EZR. The original results are in
+`original_splits/` and are quoted beside the new ones where they matter.
+
+LIME, SHAP and random are unchanged on all 128 datasets, because only the tree was
+touched. EZR changes on 78.
 
 ## How a suggestion is scored
 
@@ -54,33 +55,37 @@ to one's own model (C4) rather than effectiveness (C2).
 
 ## Results
 
-| group                              |  n  | ezr | lime | shap | rand |
-|------------------------------------|----:|----:|-----:|-----:|-----:|
-| all datasets, wins                 | 128 |  91 |   48 |   56 |    3 |
-| all datasets, median               |     |11.9 | 16.1 | 17.2 | -0.2 |
-| all datasets, mean                 |     |26.1 | 23.8 | 23.6 | -1.0 |
-| trustworthy oracle (orc-r >= 0.9)  |  79 |  48 |   30 |   36 |    0 |
-| trustworthy, median                |     |33.6 | 27.0 | 28.1 | -0.4 |
-| pure lookup (exact% >= 80)         |  13 |   2 |    8 |   12 |    0 |
-| pure lookup, median                |     |15.0 | 33.8 | 40.9 | -0.1 |
+| group                              |  n  | ezr original | ezr fixed | lime | shap | rand |
+|------------------------------------|----:|-------------:|----------:|-----:|-----:|-----:|
+| all datasets, median gain          | 128 |         11.9 |      33.0 | 16.1 | 17.2 | -0.2 |
+| all datasets, mean gain            |     |         26.2 |      39.4 | 23.8 | 23.6 | -1.0 |
+| trustworthy oracle (orc-r >= 0.9), median | 79 |  34.5 |      45.8 | 27.0 | 28.1 | -0.4 |
+| pure lookup (exact% >= 80), median |  13 |         15.0 |      39.3 | 33.8 | 40.9 | -0.1 |
 
-Every method beats the random control everywhere. Ezr is sole winner on 65
-datasets against 9 for shap and 3 for lime, yet ezr has the best MEAN and the
-worst MEDIAN of the three: it wins big on some datasets and slightly on the rest.
+How often each method is among the best (and sole best):
+
+| group                    |   n | tree     |      ezr |   lime |   shap |  rand |
+|--------------------------|----:|----------|---------:|-------:|-------:|------:|
+| all datasets             | 128 | original |  91 (65) | 48 (3) | 56 (9) | 3 (0) |
+|                          |     | fixed    | 109 (79) | 35 (2) | 44 (6) | 3 (0) |
+| trustworthy oracle       |  79 | original |  48 (38) | 30 (3) | 36 (8) | 0 (0) |
+|                          |     | fixed    |  61 (45) | 24 (2) | 30 (6) | 0 (0) |
+| pure lookup              |  13 | original |    2 (1) |  8 (0) | 12 (3) | 0 (0) |
+|                          |     | fixed    |    7 (1) |  8 (0) | 12 (2) | 0 (0) |
+
+Most of EZR's lead comes from its path stating the value to move to, while LIME and
+SHAP advice is a fixed step. Experiment 4 separates the two.
 
 ## The split that matters
 
-The 13 datasets where suggestions land on real rows, so no estimate is involved
-at all, reverse the headline. Shap wins 12 of them and ezr wins 2, with medians
-of 40.9 against 15.0. These are the complete configuration tables: LLVM, deeparch,
-Apache, SS-L, SS-P, SS-W, the FFM and FM feature models, billing10k. On the 68
-datasets with a trustworthy oracle but no exact lookups, ezr wins 46 to 24 and 26.
+The original run had a striking reversal: on the 13 datasets where most changes land
+on real rows, SHAP won 12 and EZR won 2, with medians of 40.9 and 15.0. We read that as
+boosted-model attribution beating a tree on complete configuration tables. Most of it
+was the split problem. With the fix the medians are 39.3 and 40.9.
 
-So this is a dataset-family effect, not an artifact of the oracle: where the space
-is a complete discrete configuration table, attribution over a boosted model gives
-better one-feature advice than a shallow tree path built from 50 labels. That
-result survived every change of judge in this experiment, so it is the most
-robust thing here.
+A small part survives: SHAP is still among the best on 12 of the 13 and EZR on 7, so
+EZR's overall lead does not hold in this group. On the 68 datasets with a trustworthy
+oracle and fewer exact lookups, EZR is among the best on 56, against 18 and 20.
 
 ## What not to trust
 

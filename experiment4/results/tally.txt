@@ -134,6 +134,6 @@ TREE CHANGED BY THE REPAIR: judge=truth, rule=own   (among best / sole best / me
   tree   path  79/ 45/ 27.8  lime  35/  0/ 14.9  shap  37/  1/ 14.0  rand   2/  0/ -0.5
   lgbm   path  68/ 43/ 31.0  lime  32/  2/ 15.6  shap  39/  5/ 14.8  rand   3/  0/ -0.5
 
-experiment2's comparison with ezr0: best {'lime': 48, 'ezr0': 90, 'shap': 55}  sole {'ezr0': 65, 'shap': 9, 'lime': 4}
+experiment2's comparison with ezr0: best {'shap': 55, 'ezr0': 90, 'lime': 48}  sole {'ezr0': 65, 'shap': 9, 'lime': 4}
 
 experiment2's comparison with ezr: best {'ezr': 109, 'shap': 42, 'lime': 35}  sole {'ezr': 80, 'lime': 3, 'shap': 6}

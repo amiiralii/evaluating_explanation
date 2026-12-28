@@ -56,13 +56,13 @@ n:  18   win:    0     if Volume > 112
 n:  15   win:   10     |  if Volume <= 156
 n:  10   win:   19     |  |  if Model > 78
 n:   7   win:   24     |  |  |  if Volume <= 141
-n:   4   win:   36     |  |  |  |  if Volume <= 134;
-n:   3   win:    8     |  |  |  |  if Volume > 134;
+n:   4   win:   37     |  |  |  |  if origin != 1;
+n:   3   win:    7     |  |  |  |  if origin == 1;
 n:   3   win:    6     |  |  |  if Volume > 141;
 n:   5   win:   -7     |  |  if Model <= 78;
 n:   3   win:  -47     |  if Volume > 156;
 
-Used:  Volume Model
+Used:  Volume Model origin
 
 best leaf  : 4 rows, win 87.2
 reached by : Volume <= 112 and Model > 76 and Volume <= 97 and Volume > 89 and Model <= 80
@@ -87,7 +87,7 @@ shap       : TreeSHAP, plus one direction per feature, learned once from the bac
                      origin  value/attribution correlation -1  so to help, raise it
 
 ==========================================================================
-7. WALKING 3 RANDOM TEST POINTS
+7. WALKING 5 RANDOM TEST POINTS
 ==========================================================================
 
 --------------------------------------------------------------------------
@@ -130,11 +130,11 @@ POINT 1   Clndrs=4  Volume=79  Model=77  origin=2
 
    [rand]
      control    : shuffle every column, pick a random direction
-     ranked     : Volume->68  origin->1  Clndrs->6  Model->81
-     applied    : Volume   79  ->  68
-     new row    : Clndrs=4  Volume=68  Model=77  origin=2
-     model says : win 27.5  ->  27.5   but the model is not the judge
-     truth says : win 76.3  ->  58.9      improvement -17.3
+     ranked     : origin->1  Model->73  Clndrs->6  Volume->184
+     applied    : origin   2  ->  1
+     new row    : Clndrs=4  Volume=79  Model=77  origin=1
+     model says : win 27.5  ->  36.7   but the model is not the judge
+     truth says : win 76.3  ->  69.2      improvement -7.1
                   that row is not in the data, so the forest oracle guessed it
 
 --------------------------------------------------------------------------
@@ -231,15 +231,109 @@ POINT 3   Clndrs=6  Volume=200  Model=78  origin=1
      truth says : win -5.3  ->  14.9      improvement +20.1
                   that row is not in the data, so the forest oracle guessed it
 
+--------------------------------------------------------------------------
+POINT 4   Clndrs=4  Volume=140  Model=78  origin=1
+  its real y : Lbs-=2720  Acc+=15.4  Mpg+=30    win 22.2
+  no model ever sees that y. each one only predicts, and each starts from
+  its own guess: ezr tree says win -7.0, lightgbm says win -1.2
+
+   [ezr]
+     its path   : Volume > 112 and Volume <= 156 and Model <= 78
+     best path  : Volume <= 112 and Model > 76 and Volume <= 97 and Volume > 89 and Model <= 80
+     it fails   : Volume <= 112
+     ranked     : Volume->90.25
+     applied    : Volume   140  ->  90.25
+     new row    : Clndrs=4  Volume=90.25  Model=78  origin=1
+     lands in   : a leaf with win 87.2, while the best leaf is win 87.2
+     model says : win -7.0  ->  87.2   but the model is not the judge
+     truth says : win 22.2  ->  73.7      improvement +51.5
+                  that row is not in the data, so the forest oracle guessed it
+
+   [lime]
+     weights    : Model-0.105  Volume+0.058  origin+0.024  Clndrs-0.001
+                  a positive weight raises disty, which is worse, so step the other way
+     ranked     : Model->82  Volume->68  origin->3  Clndrs->6
+     applied    : Model   78  ->  82
+     new row    : Clndrs=4  Volume=140  Model=82  origin=1
+     model says : win -1.2  ->  5.8   but the model is not the judge
+     truth says : win 22.2  ->  10.7      improvement -11.5
+                  that exact row is in the data, so this is its real y
+
+   [shap]
+     shap       : Volume+0.126  origin+0.008  Clndrs+0.001  Model-0.006
+                  positive means this value pushes disty up, so it is the harmful one
+     ranked     : Volume->68  origin->3  Clndrs->6  Model->82
+     applied    : Volume   140  ->  68
+     new row    : Clndrs=4  Volume=68  Model=78  origin=1
+     model says : win -1.2  ->  54.0   but the model is not the judge
+     truth says : win 22.2  ->  59.3      improvement +37.1
+                  that row is not in the data, so the forest oracle guessed it
+
+   [rand]
+     control    : shuffle every column, pick a random direction
+     ranked     : Model->82  Clndrs->6  Volume->245  origin->3
+     applied    : Model   78  ->  82
+     new row    : Clndrs=4  Volume=140  Model=82  origin=1
+     model says : win -1.2  ->  5.8   but the model is not the judge
+     truth says : win 22.2  ->  10.7      improvement -11.5
+                  that exact row is in the data, so this is its real y
+
+--------------------------------------------------------------------------
+POINT 5   Clndrs=4  Volume=122  Model=74  origin=1
+  its real y : Lbs-=2451  Acc+=16.5  Mpg+=30    win 32.8
+  no model ever sees that y. each one only predicts, and each starts from
+  its own guess: ezr tree says win -7.0, lightgbm says win 2.5
+
+   [ezr]
+     its path   : Volume > 112 and Volume <= 156 and Model <= 78
+     best path  : Volume <= 112 and Model > 76 and Volume <= 97 and Volume > 89 and Model <= 80
+     it fails   : Volume <= 112
+     ranked     : Volume->90.25
+     applied    : Volume   122  ->  90.25
+     new row    : Clndrs=4  Volume=90.25  Model=74  origin=1
+     lands in   : a leaf with win 12.2, while the best leaf is win 87.2
+     model says : win -7.0  ->  12.2   but the model is not the judge
+     truth says : win 32.8  ->  21.4      improvement -11.5
+                  that row is not in the data, so the forest oracle guessed it
+
+   [lime]
+     weights    : Model-0.109  Volume+0.064  origin+0.028  Clndrs-0.001
+                  a positive weight raises disty, which is worse, so step the other way
+     ranked     : Model->78  Volume->68  origin->3  Clndrs->6
+     applied    : Model   74  ->  78
+     new row    : Clndrs=4  Volume=122  Model=78  origin=1
+     model says : win 2.5  ->  30.0   but the model is not the judge
+     truth says : win 32.8  ->  23.5      improvement -9.4
+                  that row is not in the data, so the forest oracle guessed it
+
+   [shap]
+     shap       : Model+0.097  origin+0.021  Clndrs+0.000  Volume-0.004
+                  positive means this value pushes disty up, so it is the harmful one
+     ranked     : Model->78  origin->3  Clndrs->6  Volume->68
+     applied    : Model   74  ->  78
+     new row    : Clndrs=4  Volume=122  Model=78  origin=1
+     model says : win 2.5  ->  30.0   but the model is not the judge
+     truth says : win 32.8  ->  23.5      improvement -9.4
+                  that row is not in the data, so the forest oracle guessed it
+
+   [rand]
+     control    : shuffle every column, pick a random direction
+     ranked     : Volume->227  Clndrs->6  origin->3  Model->78
+     applied    : Volume   122  ->  227
+     new row    : Clndrs=4  Volume=227  Model=74  origin=1
+     model says : win 2.5  ->  -29.5   but the model is not the judge
+     truth says : win 32.8  ->  2.9      improvement -29.9
+                  that row is not in the data, so the forest oracle guessed it
+
 ==========================================================================
 8. THIS REPEAT'S SCORE
 ==========================================================================
 mean TRUE improvement over those points, in win units:
 
-   ezr      +33.9    from [-29.2, 52.8, 78.0]
-   lime      +3.5    from [-11.9, 2.2, 20.1]
-   shap     +16.6    from [-11.9, 13.6, 48.2]
-   rand      +5.5    from [-17.3, 13.6, 20.1]
+   ezr      +28.3    from [-29.2, 52.8, 78.0, 51.5, -11.5]
+   lime      -2.1    from [-11.9, 2.2, 20.1, -11.5, -9.4]
+   shap     +15.5    from [-11.9, 13.6, 48.2, 37.1, -9.4]
+   rand      -3.0    from [-7.1, 13.6, 20.1, -11.5, -29.9]
 
 the real experiment does this 20 times per dataset, keeps one mean per
 repeat, then hands the four lists to tools/stats.top, which marks the winners with '+'.

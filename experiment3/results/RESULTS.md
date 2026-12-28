@@ -1,9 +1,13 @@
 # Experiment 3 / C7: direct-perturbation stability
 
-Completed October 5, 2026 on all 128 CSV datasets under `data/optimize/`.
+**Rerun on 2026-12-27 with EZR's symbolic splits fixed** (`_symCuts` in
+`tools/ezr.py` used to count continuous y values as symbols, so nearly every cut
+tied). Everything below uses the fixed EZR. The original results are in
+`original_splits/` and are quoted beside the new ones where they matter.
+
+Run on all 128 CSV datasets under `data/optimize/`.
 The five-column report is `experiment3_results.csv`. Every dataset produced a row;
-all scores are finite and between 0 and 1. `sweep.err` is empty. The `auto93`
-row matches the previously saved single-dataset result.
+all scores are finite and between 0 and 1. `sweep.err` is empty.
 
 ## Reproduce
 
@@ -30,11 +34,14 @@ LIME and SHAP using `tools/stats.top()`. Scores are rounded to three decimals.
 
 ## Summary
 
-| Method | Median dataset score | Among statistically best | Sole best |
+| Method | Median score, original / fixed | Among best, original / fixed | Sole best, original / fixed |
 |---|---:|---:|---:|
-| EZR | 1.000 | 123 | 83 |
-| LIME | 0.926 | 6 | 2 |
-| SHAP | 0.981 | 42 | 2 |
+| EZR | 1.000 / 1.000 | 123 / 128 | 83 / 91 |
+| LIME | 0.926 / 0.928 | 6 / 0 | 2 / 0 |
+| SHAP | 0.981 / 0.980 | 42 / 37 | 2 / 0 |
+
+LIME and SHAP move a little although LightGBM is the same, because a point only counts
+when the EZR prediction is also close, and the fixed tree changes which points qualify.
 
 Best-method counts include ties, so they need not sum to 128. The median dataset
 score gives each dataset equal weight; it is not a pooled point-level score.

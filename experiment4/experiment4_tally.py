@@ -102,11 +102,13 @@ def wins(title, ds, a, j, u) -> None:
 
 if __name__ == "__main__":
   a, b = load(0), load(20)
-  e2   = {r["dataset"]: r for r in csv.DictReader(
-          open(HERE.parent/"experiment2/results/experiment2_results_full.csv"))}
+  E2   = lambda s: {r["dataset"]: r for r in csv.DictReader(
+          open(HERE.parent/f"experiment2/results/{s}experiment2_results_full.csv"))}
+  e2, old = E2(""), E2("original_splits/")
   al   = sorted(a)
-  bad  = [d for d in al if B == "50" and any(abs(median(a[d]["truth","own",m,x]) - float(e2[d][k])) > .051
-          for m,x,k in (("tree0","path","ezr"),("lgbm","lime","lime"),("lgbm","shap","shap"),("lgbm","rand","rand")))]
+  bad  = [d for d in al if B == "50" and any(abs(median(a[d]["truth","own",m,x]) - float(e[d][k])) > .051
+          for e,m,x,k in ((old,"tree0","path","ezr"),(e2,"tree","path","ezr"),
+                          (e2,"lgbm","lime","lime"),(e2,"lgbm","shap","shap"),(e2,"lgbm","rand","rand")))]
   good = [d for d in al if float(e2[d]["orc_r"]) >= .9]
   look = lambda u: [d for d in al if all(len(r[d]["look",u,m,x]) >= 10
                     for r in (a,b) for m in ("tree","lgbm") for x in XAI)]

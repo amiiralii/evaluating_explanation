@@ -11,11 +11,8 @@
 #   experiment2/results/experiment2_results_full.csv  the same plus exact_pct and orc_r
 # Errors and warnings go to experiment2/results/sweep.err
 #
-# PYTHONHASHSEED is pinned because ezr's _symCuts iterates a set of strings when
-# it picks a symbolic cut (tools/ezr.py:330). Python randomizes string hashing per
-# process, so ties between equally good cuts break differently every run and the
-# tree changes. Without this the ezr column moves by a few win units on datasets
-# with symbolic columns.
+# PYTHONHASHSEED is pinned so that nothing depends on the order of a set of strings.
+# ezr's _symCuts used to; it now sorts its values.
 #
 # Usage:  sh experiment2/sweep.sh [jobs] [data-dir]        defaults: 10  data/optimize
 
